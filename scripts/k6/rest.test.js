@@ -1,39 +1,40 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
-import { REST_URL, VUS, DURATION } from './lib/config.js';
-import { restThresholds } from './lib/thresholds.js';
+import { REST_URL, VUS, DURATION, THINK_TIME_S, REQUEST_TIMEOUT_MS } from './lib/config.js';
+import { activeOperations } from './lib/operations.js';
+import { requestsTotal, recordOperation } from './lib/metrics.js';
+import { buildThresholds } from './lib/thresholds.js';
+import { trendStats, makeSummaryHandler } from './lib/summary.js';
+
+const operations = activeOperations();
 
 export const options = {
   vus: VUS,
   duration: DURATION,
-  thresholds: restThresholds,
+  summaryTrendStats: trendStats,
+  thresholds: buildThresholds('rest', operations.map((op) => op.name)),
 };
 
 export default function () {
-  const health = http.get(`${REST_URL}/api/health`, { timeout: '2s' });
-  check(health, {
-    'REST health check OK': (r) => r.status === 200,
-  });
+  for (const op of operations) {
+    const tags = { operation: op.name };
+    const startedAt = Date.now();
+    let allOk = true;
 
-  const citizen = http.get(`${REST_URL}/api/citizens/1`, { timeout: '2s' });
-  check(citizen, {
-    'REST citizen profile OK': (r) => r.status === 200,
-  });
+    for (const path of op.rest) {
+      const res = http.get(`${REST_URL}${path}`, {
+        timeout: `${REQUEST_TIMEOUT_MS}ms`,
+        tags,
+      });
+      requestsTotal.add(1, tags);
+      const ok = check(res, { [`REST ${op.name} returns 200`]: (r) => r.status === 200 });
+      allOk = allOk && ok;
+    }
 
-  const listCitizens = http.get(`${REST_URL}/api/citizens?limit=20&offset=0`, { timeout: '2s' });
-  check(listCitizens, {
-    'REST citizens list OK': (r) => r.status === 200,
-  });
+    recordOperation(tags, startedAt, allOk);
+  }
 
-  const applications = http.get(`${REST_URL}/api/applications/by-citizen/1`, { timeout: '2s' });
-  check(applications, {
-    'REST application list OK': (r) => r.status === 200,
-  });
-
-  const documents = http.get(`${REST_URL}/api/documents/by-citizen/1?limit=20&offset=0`, { timeout: '2s' });
-  check(documents, {
-    'REST documents list OK': (r) => r.status === 200,
-  });
-
-  sleep(0.1);
+  sleep(THINK_TIME_S);
 }
+
+export const handleSummary = makeSummaryHandler('rest');

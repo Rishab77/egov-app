@@ -2,8 +2,7 @@ syntax = "proto3";
 
 package citizenservices;
 
-// Mirrors shared/enums/applicationStatus.js — protobuf cannot import JS enums,
-// so this must be kept manually in sync if the shared enum changes.
+// Values must match service_applications.status in shared/db/schema.sql.
 enum ApplicationStatus {
   PENDING = 0;
   UNDER_REVIEW = 1;
@@ -12,7 +11,7 @@ enum ApplicationStatus {
   ISSUED = 4;
 }
 
-// Mirrors shared/enums/documentType.js
+// Values must match documents.document_type in shared/db/schema.sql.
 enum DocumentType {
   CITIZENSHIP_CERT = 0;
   PASSPORT_COPY = 1;

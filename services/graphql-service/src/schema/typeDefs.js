@@ -1,6 +1,6 @@
 const { buildSchema } = require('graphql');
 
-// ApplicationStatus and DocumentType values mirror shared/enums/*.js
+// ApplicationStatus and DocumentType values match shared/db/schema.sql.
 const schema = buildSchema(`
   enum ApplicationStatus {
     PENDING

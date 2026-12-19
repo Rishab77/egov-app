@@ -7,7 +7,11 @@ const { errorHandler } = require('./middleware/errorHandler');
 const app = express();
 
 app.use(express.json());
-app.use(requestLogger);
+
+if (process.env.REQUEST_LOGGING === 'true') {
+  app.use(requestLogger);
+}
+
 app.use('/api', routes);
 app.use(errorHandler);
 

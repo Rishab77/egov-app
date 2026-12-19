@@ -1,41 +1,55 @@
 import grpc from 'k6/net/grpc';
 import { check, sleep } from 'k6';
-import { GRPC_URL, VUS, DURATION } from './lib/config.js';
-import { grpcThresholds } from './lib/thresholds.js';
+import { GRPC_URL, VUS, DURATION, THINK_TIME_S, REQUEST_TIMEOUT_MS } from './lib/config.js';
+import { activeOperations } from './lib/operations.js';
+import { requestsTotal, recordOperation } from './lib/metrics.js';
+import { buildThresholds } from './lib/thresholds.js';
+import { trendStats, makeSummaryHandler } from './lib/summary.js';
+
+const operations = activeOperations();
 
 export const options = {
   vus: VUS,
   duration: DURATION,
-  thresholds: grpcThresholds,
+  summaryTrendStats: trendStats,
+  thresholds: buildThresholds('grpc', operations.map((op) => op.name)),
 };
 
 const protoPath = __ENV.GRPC_PROTO_PATH || '../../services/grpc-service/src/proto/citizen_services.proto';
+const SERVICE = 'citizenservices.CitizenServices';
+
 const client = new grpc.Client();
 client.load([], protoPath);
 
+// Each virtual user opens one connection and keeps it, the same way the
+// REST and GraphQL tests reuse their HTTP keep-alive connections.
+let connected = false;
+
 export default function () {
-  client.connect(GRPC_URL, { plaintext: true });
+  if (!connected) {
+    client.connect(GRPC_URL, { plaintext: true, timeout: `${REQUEST_TIMEOUT_MS}ms` });
+    connected = true;
+  }
 
-  const citizen = client.invoke('citizenservices.CitizenServices/GetCitizenProfile', { citizen_id: 1 });
-  check(citizen, {
-    'gRPC citizen profile OK': (r) => r && r.status === grpc.StatusOK,
-  });
+  for (const op of operations) {
+    const tags = { operation: op.name };
+    const startedAt = Date.now();
+    let allOk = true;
 
-  const citizens = client.invoke('citizenservices.CitizenServices/ListCitizens', { limit: 20, offset: 0 });
-  check(citizens, {
-    'gRPC citizens list OK': (r) => r && r.status === grpc.StatusOK,
-  });
+    for (const [method, message] of op.grpc) {
+      const res = client.invoke(`${SERVICE}/${method}`, message, {
+        timeout: `${REQUEST_TIMEOUT_MS}ms`,
+        tags,
+      });
+      requestsTotal.add(1, tags);
+      const ok = check(res, { [`gRPC ${op.name} returns OK`]: (r) => r && r.status === grpc.StatusOK });
+      allOk = allOk && ok;
+    }
 
-  const applications = client.invoke('citizenservices.CitizenServices/ListApplicationsByCitizen', { citizen_id: 1 });
-  check(applications, {
-    'gRPC applications list OK': (r) => r && r.status === grpc.StatusOK,
-  });
+    recordOperation(tags, startedAt, allOk);
+  }
 
-  const documents = client.invoke('citizenservices.CitizenServices/ListDocumentsByCitizen', { citizen_id: 1, limit: 20, offset: 0 });
-  check(documents, {
-    'gRPC documents list OK': (r) => r && r.status === grpc.StatusOK,
-  });
-
-  client.close();
-  sleep(0.1);
+  sleep(THINK_TIME_S);
 }
+
+export const handleSummary = makeSummaryHandler('grpc');

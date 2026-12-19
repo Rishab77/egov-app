@@ -1,5 +1,6 @@
 const citizensRepository = require('../repositories/citizens.repository');
-const { notFound, invalidArgument } = require('../utils/grpcError');
+const { notFound, invalidArgument, internal } = require('../utils/grpcError');
+const { Pagination } = require('../../../../shared/constants/pagination');
 
 function toProtoCitizen(row) {
   return {
@@ -16,24 +17,37 @@ function toProtoCitizen(row) {
 }
 
 async function getCitizenProfile(call, callback) {
-  const { citizen_id: citizenId } = call.request;
+  try {
+    const { citizen_id: citizenId } = call.request;
 
-  if (!Number.isInteger(citizenId)) {
-    return callback(invalidArgument('citizen_id must be an integer'));
+    if (!Number.isInteger(citizenId)) {
+      return callback(invalidArgument('citizen_id must be an integer'));
+    }
+
+    const citizen = await citizensRepository.findById(citizenId);
+    if (!citizen) {
+      return callback(notFound('Citizen not found'));
+    }
+
+    callback(null, toProtoCitizen(citizen));
+  } catch (err) {
+    console.error('GetCitizenProfile failed:', err);
+    callback(internal('Internal server error'));
   }
-
-  const citizen = await citizensRepository.findById(citizenId);
-  if (!citizen) {
-    return callback(notFound('Citizen not found'));
-  }
-
-  callback(null, toProtoCitizen(citizen));
 }
 
 async function listCitizens(call, callback) {
-  const { limit, offset } = call.request;
-  const citizens = await citizensRepository.findAll(limit || 20, offset || 0);
-  callback(null, { items: citizens.map(toProtoCitizen) });
+  try {
+    const { limit, offset } = call.request;
+    const safeLimit = Math.min(limit || Pagination.DEFAULT_LIMIT, Pagination.MAX_LIMIT);
+    const safeOffset = offset || Pagination.DEFAULT_OFFSET;
+
+    const citizens = await citizensRepository.findAll(safeLimit, safeOffset);
+    callback(null, { items: citizens.map(toProtoCitizen) });
+  } catch (err) {
+    console.error('ListCitizens failed:', err);
+    callback(internal('Internal server error'));
+  }
 }
 
 module.exports = { getCitizenProfile, listCitizens };

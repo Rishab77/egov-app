@@ -1,85 +1,49 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
-import { GRAPHQL_URL, VUS, DURATION } from './lib/config.js';
-import { restThresholds } from './lib/thresholds.js';
+import { GRAPHQL_URL, VUS, DURATION, THINK_TIME_S, REQUEST_TIMEOUT_MS } from './lib/config.js';
+import { activeOperations } from './lib/operations.js';
+import { requestsTotal, recordOperation } from './lib/metrics.js';
+import { buildThresholds } from './lib/thresholds.js';
+import { trendStats, makeSummaryHandler } from './lib/summary.js';
+
+const operations = activeOperations();
+
+// The request bodies are built once, so JSON.stringify is not repeated per request.
+const requests = operations.map((op) => ({
+  name: op.name,
+  body: JSON.stringify({ query: op.graphql }),
+}));
+
+const headers = { 'Content-Type': 'application/json' };
 
 export const options = {
   vus: VUS,
   duration: DURATION,
-  thresholds: restThresholds,
-};
-
-const queries = {
-  citizenProfile: `
-    query {
-      citizenProfile(citizenId: 1) {
-        citizenId
-        fullName
-        district
-        province
-      }
-    }
-  `,
-  applicationsByCitizen: `
-    query {
-      applicationsByCitizen(citizenId: 1) {
-        items {
-          applicationId
-          serviceName
-          status
-        }
-      }
-    }
-  `,
-  documentsByCitizen: `
-    query {
-      documentsByCitizen(citizenId: 1, limit: 20, offset: 0) {
-        items {
-          documentId
-          documentType
-          fileName
-        }
-      }
-    }
-  `,
+  summaryTrendStats: trendStats,
+  thresholds: buildThresholds('graphql', operations.map((op) => op.name)),
 };
 
 export default function () {
-  const health = http.post(
-    GRAPHQL_URL,
-    JSON.stringify({ query: '{ __typename }' }),
-    { headers: { 'Content-Type': 'application/json' }, timeout: '2s' }
-  );
-  check(health, {
-    'GraphQL health check OK': (r) => r.status === 200,
-  });
+  for (const request of requests) {
+    const tags = { operation: request.name };
+    const startedAt = Date.now();
 
-  const citizen = http.post(
-    GRAPHQL_URL,
-    JSON.stringify({ query: queries.citizenProfile }),
-    { headers: { 'Content-Type': 'application/json' }, timeout: '2s' }
-  );
-  check(citizen, {
-    'GraphQL citizen profile OK': (r) => r.status === 200 && !JSON.parse(r.body).errors,
-  });
+    const res = http.post(GRAPHQL_URL, request.body, {
+      headers,
+      timeout: `${REQUEST_TIMEOUT_MS}ms`,
+      tags,
+    });
+    requestsTotal.add(1, tags);
 
-  const applications = http.post(
-    GRAPHQL_URL,
-    JSON.stringify({ query: queries.applicationsByCitizen }),
-    { headers: { 'Content-Type': 'application/json' }, timeout: '2s' }
-  );
-  check(applications, {
-    'GraphQL applications OK': (r) => r.status === 200 && !JSON.parse(r.body).errors,
-  });
+    const ok = check(res, {
+      [`GraphQL ${request.name} returns data`]: (r) =>
+        r.status === 200 && typeof r.body === 'string' && r.body.indexOf('"errors"') === -1,
+    });
 
-  const documents = http.post(
-    GRAPHQL_URL,
-    JSON.stringify({ query: queries.documentsByCitizen }),
-    { headers: { 'Content-Type': 'application/json' }, timeout: '2s' }
-  );
-  check(documents, {
-    'GraphQL documents OK': (r) => r.status === 200 && !JSON.parse(r.body).errors,
-  });
+    recordOperation(tags, startedAt, ok);
+  }
 
-  sleep(0.1);
+  sleep(THINK_TIME_S);
 }
+
+export const handleSummary = makeSummaryHandler('graphql');

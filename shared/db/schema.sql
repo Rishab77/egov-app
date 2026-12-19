@@ -1,5 +1,5 @@
 -- Single schema shared by all three protocol implementations.
--- Domain: citizen services portal (proposal section 7.1).
+-- Domain: citizen services portal.
 
 CREATE TABLE IF NOT EXISTS citizens (
     citizen_id      SERIAL PRIMARY KEY,

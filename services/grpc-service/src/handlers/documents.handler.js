@@ -1,5 +1,6 @@
 const documentsRepository = require('../repositories/documents.repository');
-const { invalidArgument } = require('../utils/grpcError');
+const { invalidArgument, internal } = require('../utils/grpcError');
+const { Pagination } = require('../../../../shared/constants/pagination');
 
 function toProtoDocument(row) {
   return {
@@ -14,14 +15,22 @@ function toProtoDocument(row) {
 }
 
 async function listDocumentsByCitizen(call, callback) {
-  const { citizen_id: citizenId, limit, offset } = call.request;
+  try {
+    const { citizen_id: citizenId, limit, offset } = call.request;
 
-  if (!Number.isInteger(citizenId)) {
-    return callback(invalidArgument('citizen_id must be an integer'));
+    if (!Number.isInteger(citizenId)) {
+      return callback(invalidArgument('citizen_id must be an integer'));
+    }
+
+    const safeLimit = Math.min(limit || Pagination.DEFAULT_LIMIT, Pagination.MAX_LIMIT);
+    const safeOffset = offset || Pagination.DEFAULT_OFFSET;
+
+    const documents = await documentsRepository.findByCitizenId(citizenId, safeLimit, safeOffset);
+    callback(null, { items: documents.map(toProtoDocument) });
+  } catch (err) {
+    console.error('ListDocumentsByCitizen failed:', err);
+    callback(internal('Internal server error'));
   }
-
-  const documents = await documentsRepository.findByCitizenId(citizenId, limit || 20, offset || 0);
-  callback(null, { items: documents.map(toProtoDocument) });
 }
 
 module.exports = { listDocumentsByCitizen };
