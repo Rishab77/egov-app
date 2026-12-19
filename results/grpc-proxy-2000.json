@@ -1,0 +1,89 @@
+{
+    "metrics": {
+        "data_sent": {
+            "count": 33767,
+            "rate": 3329.8625857509633
+        },
+        "data_received": {
+            "rate": 11104.998534266813,
+            "count": 112612
+        },
+        "iteration_duration": {
+            "p(95)": 368.93745,
+            "avg": 362.16638214285723,
+            "min": 352.0443,
+            "med": 361.935,
+            "max": 370.6899,
+            "p(90)": 367.3707
+        },
+        "iterations": {
+            "count": 56,
+            "rate": 5.522323712561197
+        },
+        "vus": {
+            "value": 2,
+            "min": 2,
+            "max": 2
+        },
+        "vus_max": {
+            "value": 2,
+            "min": 2,
+            "max": 2
+        },
+        "checks": {
+            "passes": 224,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.98": false
+            },
+            "value": 1
+        },
+        "grpc_req_duration": {
+            "med": 56.2804,
+            "max": 66.9375,
+            "p(90)": 61.121,
+            "p(95)": 61.79108,
+            "avg": 56.9129044642857,
+            "min": 45.8208,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "gRPC citizen profile OK": {
+                    "fails": 0,
+                    "name": "gRPC citizen profile OK",
+                    "path": "::gRPC citizen profile OK",
+                    "id": "6c90b564943f6dd904e9fa36a2ae85fe",
+                    "passes": 56
+                },
+                "gRPC citizens list OK": {
+                    "fails": 0,
+                    "name": "gRPC citizens list OK",
+                    "path": "::gRPC citizens list OK",
+                    "id": "103126af1ab0842d3ca52efb8e914e07",
+                    "passes": 56
+                },
+                "gRPC applications list OK": {
+                    "name": "gRPC applications list OK",
+                    "path": "::gRPC applications list OK",
+                    "id": "c3b2c8524dd170428f40191cbbac7405",
+                    "passes": 56,
+                    "fails": 0
+                },
+                "gRPC documents list OK": {
+                    "name": "gRPC documents list OK",
+                    "path": "::gRPC documents list OK",
+                    "id": "bee645b6830ddf0a8f6617f14b4525c6",
+                    "passes": 56,
+                    "fails": 0
+                }
+            }
+    }
+}

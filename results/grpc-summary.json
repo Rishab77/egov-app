@@ -1,0 +1,89 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "gRPC citizen profile OK": {
+                    "name": "gRPC citizen profile OK",
+                    "path": "::gRPC citizen profile OK",
+                    "id": "6c90b564943f6dd904e9fa36a2ae85fe",
+                    "passes": 82,
+                    "fails": 0
+                },
+                "gRPC citizens list OK": {
+                    "fails": 0,
+                    "name": "gRPC citizens list OK",
+                    "path": "::gRPC citizens list OK",
+                    "id": "103126af1ab0842d3ca52efb8e914e07",
+                    "passes": 82
+                },
+                "gRPC applications list OK": {
+                    "name": "gRPC applications list OK",
+                    "path": "::gRPC applications list OK",
+                    "id": "c3b2c8524dd170428f40191cbbac7405",
+                    "passes": 82,
+                    "fails": 0
+                },
+                "gRPC documents list OK": {
+                    "passes": 82,
+                    "fails": 0,
+                    "name": "gRPC documents list OK",
+                    "path": "::gRPC documents list OK",
+                    "id": "bee645b6830ddf0a8f6617f14b4525c6"
+                }
+            }
+    },
+    "metrics": {
+        "data_received": {
+            "count": 164674,
+            "rate": 32286.384715986467
+        },
+        "iteration_duration": {
+            "avg": 124.36580368292685,
+            "min": 114.947105,
+            "med": 120.3728395,
+            "max": 202.239442,
+            "p(90)": 133.3920228,
+            "p(95)": 136.64446965
+        },
+        "iterations": {
+            "rate": 16.077119318841408,
+            "count": 82
+        },
+        "vus": {
+            "max": 2,
+            "value": 2,
+            "min": 2
+        },
+        "vus_max": {
+            "min": 2,
+            "max": 2,
+            "value": 2
+        },
+        "checks": {
+            "passes": 328,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.98": false
+            },
+            "value": 1
+        },
+        "grpc_req_duration": {
+            "avg": 4.659917899390246,
+            "min": 2.049947,
+            "med": 3.8665845,
+            "max": 52.546943,
+            "p(90)": 7.181752800000001,
+            "p(95)": 8.9570093,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "data_sent": {
+            "count": 49609,
+            "rate": 9726.461125468335
+        }
+    }
+}

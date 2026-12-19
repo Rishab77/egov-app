@@ -1,0 +1,5 @@
+protocol,variant,scenario,vus,seconds,requests,requests_per_s,operations,operations_per_s,req_avg_ms,req_p50_ms,req_p95_ms,req_p99_ms,op_avg_ms,op_p50_ms,op_p95_ms,op_p99_ms,op_max_ms,success_rate,bytes_received,bytes_sent,bytes_received_per_operation
+rest,standard,heavy,5,10.1,1748,172.97,874,86.48,3.46,2.70,6.98,13.04,7.26,6.00,17.00,33.08,50.00,1.0000,2047782,191406,2343
+grpc,standard,heavy,5,10.1,1684,166.64,842,83.32,4.29,2.97,9.96,27.55,9.20,7.00,22.00,47.59,102.00,1.0000,797691,110615,947
+graphql,full,heavy,5,10.1,888,87.83,888,87.83,6.30,4.71,13.76,45.75,6.49,5.00,14.00,46.30,99.00,1.0000,1739592,348540,1959
+graphql,partial,heavy,5,10.0,910,90.79,910,90.79,4.62,3.74,9.05,12.70,4.78,4.00,9.00,13.00,62.00,1.0000,814450,265265,895

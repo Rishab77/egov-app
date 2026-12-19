@@ -1,0 +1,6 @@
+graphql,full,mixed,50,citizenOverview,4330,4330,114.99,109.00,189.00,236.71,493.00,1.0000
+graphql,full,mixed,50,documentsByCitizen,4330,4330,86.15,79.00,134.00,174.71,410.00,1.0000
+graphql,full,mixed,50,citizenList,4330,4330,120.44,113.00,188.00,238.00,427.00,1.0000
+graphql,full,mixed,50,applicationsByCitizen,4330,4330,86.13,80.00,136.00,168.00,249.00,1.0000
+graphql,full,mixed,50,citizenProfile,4330,4330,94.94,84.00,153.00,364.55,504.00,1.0000
+graphql,full,mixed,50,applicationStatus,4330,4330,93.38,86.50,150.00,185.00,319.00,1.0000

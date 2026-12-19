@@ -1,0 +1,6 @@
+grpc,standard,mixed,100,citizenList,5814,5814,297.98,292.00,358.00,395.87,452.00,1.0000
+grpc,standard,mixed,100,citizenOverview,17442,5814,272.04,260.00,384.35,510.87,611.00,1.0000
+grpc,standard,mixed,100,citizenProfile,5814,5814,95.82,89.00,168.35,228.87,453.00,1.0000
+grpc,standard,mixed,100,documentsByCitizen,5814,5814,89.36,82.00,146.00,196.00,318.00,1.0000
+grpc,standard,mixed,100,applicationStatus,5814,5814,91.97,87.00,158.00,192.00,290.00,1.0000
+grpc,standard,mixed,100,applicationsByCitizen,5814,5814,88.78,83.00,142.00,184.00,298.00,1.0000

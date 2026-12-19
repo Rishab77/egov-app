@@ -1,0 +1,643 @@
+{
+  "root_group": {
+    "checks": [
+      {
+        "name": "gRPC citizenProfile returns OK",
+        "path": "::gRPC citizenProfile returns OK",
+        "id": "c9885639f7a445ecd9fbabf050440f5d",
+        "passes": 5687,
+        "fails": 0
+      },
+      {
+        "name": "gRPC applicationStatus returns OK",
+        "path": "::gRPC applicationStatus returns OK",
+        "id": "2d8906413fd0215ff12b40ae4e0a372b",
+        "passes": 5687,
+        "fails": 0
+      },
+      {
+        "id": "bd2f2356e3c037b326ac17c70f2a8c5e",
+        "passes": 5687,
+        "fails": 0,
+        "name": "gRPC applicationsByCitizen returns OK",
+        "path": "::gRPC applicationsByCitizen returns OK"
+      },
+      {
+        "path": "::gRPC documentsByCitizen returns OK",
+        "id": "7990ebbd0989c083ab550d4066dcb6eb",
+        "passes": 5687,
+        "fails": 0,
+        "name": "gRPC documentsByCitizen returns OK"
+      },
+      {
+        "passes": 5687,
+        "fails": 0,
+        "name": "gRPC citizenList returns OK",
+        "path": "::gRPC citizenList returns OK",
+        "id": "8cc94ca12022234de2e62585539a58fb"
+      },
+      {
+        "name": "gRPC citizenOverview returns OK",
+        "path": "::gRPC citizenOverview returns OK",
+        "id": "00543b91c8baa0604a9b9091a0c281e2",
+        "passes": 17061,
+        "fails": 0
+      }
+    ],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": []
+  },
+  "options": {
+    "noColor": true,
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)",
+      "p(99)"
+    ],
+    "summaryTimeUnit": ""
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 61649.7308
+  },
+  "metrics": {
+    "grpc_req_duration{operation:citizenList}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 220.8798399999999,
+        "p(99)": 351.7166880000007,
+        "avg": 130.1680074907687,
+        "min": 42.9555,
+        "med": 117.3027,
+        "max": 692.9308,
+        "p(90)": 187.45106000000007
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "operations_total{operation:citizenOverview}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 5687,
+        "rate": 92.24695592669157
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 90201290,
+        "rate": 1463125.44806765
+      }
+    },
+    "operations_total": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 34122,
+        "rate": 553.4817355601494
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 5687,
+        "rate": 92.24695592669157
+      }
+    },
+    "vus": {
+      "contains": "default",
+      "values": {
+        "value": 92,
+        "min": 92,
+        "max": 100
+      },
+      "type": "gauge"
+    },
+    "operation_duration{operation:applicationStatus}": {
+      "values": {
+        "min": 20,
+        "med": 100,
+        "max": 673,
+        "p(90)": 160,
+        "p(95)": 194,
+        "p(99)": 306.1400000000003,
+        "avg": 110.77844206084052
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "operations_total{operation:applicationsByCitizen}": {
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 5687,
+        "rate": 92.24695592669157
+      }
+    },
+    "operation_duration{operation:documentsByCitizen}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 101,
+        "max": 500,
+        "p(90)": 170,
+        "p(95)": 204,
+        "p(99)": 292.1400000000003,
+        "avg": 113.37647265693687,
+        "min": 29
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "op_success{operation:citizenProfile}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 5687,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "requests_total{operation:citizenOverview}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 17061,
+        "rate": 276.7408677800747
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "op_success{operation:citizenOverview}": {
+      "values": {
+        "passes": 5687,
+        "fails": 0,
+        "rate": 1
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "operations_total{operation:citizenProfile}": {
+      "contains": "default",
+      "values": {
+        "count": 5687,
+        "rate": 92.24695592669157
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "operations_total{operation:documentsByCitizen}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 5687,
+        "rate": 92.24695592669157
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "operations_total{operation:applicationStatus}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 5687,
+        "rate": 92.24695592669157
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "requests_total{operation:documentsByCitizen}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 5687,
+        "rate": 92.24695592669157
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "operation_duration{operation:applicationsByCitizen}": {
+      "values": {
+        "avg": 110.89185862493406,
+        "min": 29,
+        "med": 100,
+        "max": 544,
+        "p(90)": 161,
+        "p(95)": 195,
+        "p(99)": 302
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "op_success{operation:applicationStatus}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 5687,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "vus_max": {
+      "values": {
+        "value": 100,
+        "min": 100,
+        "max": 100
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 2987521,
+        "rate": 48459.595220162744
+      }
+    },
+    "operation_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 122,
+        "max": 1151,
+        "p(90)": 303,
+        "p(95)": 363,
+        "p(99)": 509,
+        "avg": 158.80812965242364,
+        "min": 20
+      }
+    },
+    "requests_total": {
+      "contains": "default",
+      "values": {
+        "count": 45496,
+        "rate": 737.9756474135326
+      },
+      "type": "counter"
+    },
+    "grpc_req_duration{operation:documentsByCitizen}": {
+      "contains": "time",
+      "values": {
+        "max": 480.1095,
+        "p(90)": 169.48702,
+        "p(95)": 203.46565999999999,
+        "p(99)": 291.6191580000006,
+        "avg": 113.01586952699161,
+        "min": 28.9517,
+        "med": 101.0804
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "op_success{operation:documentsByCitizen}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 5687,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "op_success{operation:applicationsByCitizen}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 5687,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "grpc_req_duration{operation:citizenOverview}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 111.1785767657234,
+        "min": 4.0122,
+        "med": 101.584,
+        "max": 542.0695,
+        "p(90)": 162.3339,
+        "p(95)": 192.6745,
+        "p(99)": 288.7522
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "op_success": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 34122,
+        "fails": 0
+      }
+    },
+    "grpc_req_duration{operation:applicationStatus}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 672.8251,
+        "p(90)": 159.76930000000004,
+        "p(95)": 191.90097,
+        "p(99)": 306.12686400000035,
+        "avg": 110.49140024617525,
+        "min": 19.3398,
+        "med": 100.139
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "operation_duration{operation:citizenList}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 44,
+        "med": 119,
+        "max": 696,
+        "p(90)": 189,
+        "p(95)": 223.69999999999982,
+        "p(99)": 354.1400000000003,
+        "avg": 132.3690873922982
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "requests_total{operation:citizenProfile}": {
+      "contains": "default",
+      "values": {
+        "count": 5687,
+        "rate": 92.24695592669157
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 45496,
+        "fails": 0
+      }
+    },
+    "requests_total{operation:applicationsByCitizen}": {
+      "contains": "default",
+      "values": {
+        "count": 5687,
+        "rate": 92.24695592669157
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "grpc_req_duration{operation:citizenProfile}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 150.45852298224102,
+        "min": 19.8835,
+        "med": 139.3347,
+        "max": 568.0976,
+        "p(90)": 214.4253,
+        "p(95)": 247.5543,
+        "p(99)": 395.3889
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "operations_total{operation:citizenList}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 5687,
+        "rate": 92.24695592669157
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "operation_duration{operation:citizenProfile}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 214.40000000000055,
+        "p(95)": 248,
+        "p(99)": 395.1400000000003,
+        "avg": 150.70705116933357,
+        "min": 20,
+        "med": 140,
+        "max": 569
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "operation_duration{operation:citizenOverview}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 801.1200000000026,
+        "avg": 334.7258660101987,
+        "min": 55,
+        "med": 309,
+        "max": 1151,
+        "p(90)": 452,
+        "p(95)": 527.6999999999998
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "grpc_req_duration{operation:applicationsByCitizen}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 99.5942,
+        "max": 543.3671,
+        "p(90)": 160.27228000000008,
+        "p(95)": 194.40386,
+        "p(99)": 301.0418520000002,
+        "avg": 110.50589340601397,
+        "min": 28.9517
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "grpc_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 107.18889999999999,
+        "max": 692.9308,
+        "p(90)": 175.65715,
+        "p(95)": 208.10774999999998,
+        "p(99)": 320.153915,
+        "avg": 118.52192799367057,
+        "min": 4.0122
+      }
+    },
+    "requests_total{operation:citizenList}": {
+      "contains": "default",
+      "values": {
+        "count": 5687,
+        "rate": 92.24695592669157
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "requests_total{operation:applicationStatus}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 5687,
+        "rate": 92.24695592669157
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "iteration_duration": {
+      "contains": "time",
+      "values": {
+        "avg": 1078.7047312818695,
+        "min": 712.7024,
+        "med": 992.9405,
+        "max": 4176.7419,
+        "p(90)": 1329.4297200000005,
+        "p(95)": 1629.6119,
+        "p(99)": 2257.8398740000075
+      },
+      "type": "trend"
+    },
+    "op_success{operation:citizenList}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 5687,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    }
+  }
+}

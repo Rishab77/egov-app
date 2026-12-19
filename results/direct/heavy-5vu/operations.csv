@@ -1,0 +1,9 @@
+protocol,variant,scenario,vus,operation,requests,operations,op_avg_ms,op_p50_ms,op_p95_ms,op_p99_ms,op_max_ms,success_rate
+rest,standard,heavy,5,citizenOverview,1206,402,16.59,15.00,35.00,60.99,72.00,1.0000
+rest,standard,heavy,5,citizenList,402,402,7.97,6.00,17.00,45.00,91.00,1.0000
+grpc,standard,heavy,5,citizenList,386,386,12.02,11.00,21.00,43.05,59.00,1.0000
+grpc,standard,heavy,5,citizenOverview,1158,386,17.85,17.00,28.00,52.65,64.00,1.0000
+graphql,full,heavy,5,citizenOverview,401,401,12.84,11.00,26.00,38.00,113.00,1.0000
+graphql,full,heavy,5,citizenList,401,401,12.61,10.00,23.00,76.00,197.00,1.0000
+graphql,partial,heavy,5,citizenOverview,428,428,9.08,8.00,18.65,22.73,30.00,1.0000
+graphql,partial,heavy,5,citizenList,428,428,8.48,8.00,16.00,21.00,24.00,1.0000

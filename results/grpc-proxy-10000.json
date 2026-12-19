@@ -1,0 +1,89 @@
+{
+    "metrics": {
+        "vus_max": {
+            "value": 2,
+            "min": 2,
+            "max": 2
+        },
+        "checks": {
+            "fails": 0,
+            "passes": 232,
+            "thresholds": {
+                "rate>0.98": false
+            },
+            "value": 1
+        },
+        "grpc_req_duration": {
+            "max": 65.4293,
+            "p(90)": 57.0392,
+            "p(95)": 57.931059999999995,
+            "avg": 55.41202974137932,
+            "min": 44.3904,
+            "med": 55.250550000000004,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "data_sent": {
+            "count": 34974,
+            "rate": 3386.0954204090544
+        },
+        "data_received": {
+            "count": 116578,
+            "rate": 11286.791099686818
+        },
+        "iteration_duration": {
+            "avg": 356.1340310344828,
+            "min": 352.181,
+            "med": 355.2694,
+            "max": 364.4171,
+            "p(90)": 361.04924,
+            "p(95)": 361.92087000000004
+        },
+        "iterations": {
+            "count": 58,
+            "rate": 5.615415290893955
+        },
+        "vus": {
+            "value": 2,
+            "min": 2,
+            "max": 2
+        }
+    },
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "gRPC citizen profile OK": {
+                    "name": "gRPC citizen profile OK",
+                    "path": "::gRPC citizen profile OK",
+                    "id": "6c90b564943f6dd904e9fa36a2ae85fe",
+                    "passes": 58,
+                    "fails": 0
+                },
+                "gRPC citizens list OK": {
+                    "id": "103126af1ab0842d3ca52efb8e914e07",
+                    "passes": 58,
+                    "fails": 0,
+                    "name": "gRPC citizens list OK",
+                    "path": "::gRPC citizens list OK"
+                },
+                "gRPC applications list OK": {
+                    "fails": 0,
+                    "name": "gRPC applications list OK",
+                    "path": "::gRPC applications list OK",
+                    "id": "c3b2c8524dd170428f40191cbbac7405",
+                    "passes": 58
+                },
+                "gRPC documents list OK": {
+                    "passes": 58,
+                    "fails": 0,
+                    "name": "gRPC documents list OK",
+                    "path": "::gRPC documents list OK",
+                    "id": "bee645b6830ddf0a8f6617f14b4525c6"
+                }
+            },
+        "name": ""
+    }
+}

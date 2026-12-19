@@ -1,0 +1,4 @@
+grpc,standard,light,10,citizenProfile,2588,2588,4.12,3.00,8.00,16.13,130.00,1.0000
+grpc,standard,light,10,applicationsByCitizen,2588,2588,3.92,3.00,8.00,13.13,99.00,1.0000
+grpc,standard,light,10,documentsByCitizen,2588,2588,3.63,3.00,8.00,13.00,65.00,1.0000
+grpc,standard,light,10,applicationStatus,2588,2588,3.83,3.00,8.00,12.13,100.00,1.0000

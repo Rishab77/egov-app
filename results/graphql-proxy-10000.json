@@ -1,0 +1,157 @@
+{
+    "metrics": {
+        "iterations": {
+            "count": 62,
+            "rate": 6.051725523129944
+        },
+        "http_req_blocked": {
+            "max": 1.5015,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.022347580645161288,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_connecting": {
+            "avg": 0.012108870967741936,
+            "min": 0,
+            "med": 0,
+            "max": 1.5015,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_tls_handshaking": {
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0
+        },
+        "http_reqs": {
+            "rate": 24.206902092519776,
+            "count": 248
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 248,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "data_received": {
+            "rate": 8551.08816418261,
+            "count": 87606
+        },
+        "iteration_duration": {
+            "p(95)": 334.83290999999997,
+            "avg": 330.4842548387099,
+            "min": 316.5198,
+            "med": 331.01335,
+            "max": 336.1745,
+            "p(90)": 334.33032
+        },
+        "http_req_duration": {
+            "p(90)": 60.1068,
+            "p(95)": 60.4261,
+            "avg": 57.3694520161291,
+            "min": 43.7459,
+            "med": 57.183350000000004,
+            "max": 70.8315,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "checks": {
+            "passes": 248,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.98": false
+            },
+            "value": 1
+        },
+        "http_req_receiving": {
+            "avg": 0.05720846774193549,
+            "min": 0,
+            "med": 0,
+            "max": 3.2483,
+            "p(90)": 0,
+            "p(95)": 0.521145
+        },
+        "data_sent": {
+            "count": 70184,
+            "rate": 6850.553292183096
+        },
+        "http_req_sending": {
+            "avg": 0.010778629032258064,
+            "min": 0,
+            "med": 0,
+            "max": 0.5373,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "vus": {
+            "value": 2,
+            "min": 2,
+            "max": 2
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 70.8315,
+            "p(90)": 60.1068,
+            "p(95)": 60.4261,
+            "avg": 57.3694520161291,
+            "min": 43.7459,
+            "med": 57.183350000000004
+        },
+        "http_req_waiting": {
+            "max": 70.8315,
+            "p(90)": 59.85435,
+            "p(95)": 60.4079,
+            "avg": 57.301464919354906,
+            "min": 43.7459,
+            "med": 57.08565
+        },
+        "vus_max": {
+            "value": 2,
+            "min": 2,
+            "max": 2
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "GraphQL health check OK": {
+                    "passes": 62,
+                    "fails": 0,
+                    "name": "GraphQL health check OK",
+                    "path": "::GraphQL health check OK",
+                    "id": "5aa01b800a134ad38cad929096159aa3"
+                },
+                "GraphQL citizen profile OK": {
+                    "id": "54fb178d706505002a57396c5241befe",
+                    "passes": 62,
+                    "fails": 0,
+                    "name": "GraphQL citizen profile OK",
+                    "path": "::GraphQL citizen profile OK"
+                },
+                "GraphQL applications OK": {
+                    "passes": 62,
+                    "fails": 0,
+                    "name": "GraphQL applications OK",
+                    "path": "::GraphQL applications OK",
+                    "id": "fa6498252fda3dd1893361de3c5e4405"
+                },
+                "GraphQL documents OK": {
+                    "name": "GraphQL documents OK",
+                    "path": "::GraphQL documents OK",
+                    "id": "5c87b0d6d096c9edd422f659ef5381b6",
+                    "passes": 62,
+                    "fails": 0
+                }
+            }
+    }
+}

@@ -1,0 +1,17 @@
+protocol,variant,scenario,vus,operation,requests,operations,op_avg_ms,op_p50_ms,op_p95_ms,op_p99_ms,op_max_ms,success_rate
+rest,standard,light,2,applicationStatus,173,173,3.77,3.00,7.00,27.92,38.00,1.0000
+rest,standard,light,2,applicationsByCitizen,173,173,3.60,3.00,9.00,19.00,22.00,1.0000
+rest,standard,light,2,documentsByCitizen,173,173,3.35,3.00,7.00,14.84,18.00,1.0000
+rest,standard,light,2,citizenProfile,173,173,4.77,3.00,8.40,63.12,66.00,1.0000
+grpc,standard,light,2,applicationsByCitizen,170,170,4.26,3.00,8.55,20.34,31.00,1.0000
+grpc,standard,light,2,documentsByCitizen,170,170,3.62,3.00,8.00,10.31,12.00,1.0000
+grpc,standard,light,2,citizenProfile,170,170,4.63,3.00,9.00,36.48,44.00,1.0000
+grpc,standard,light,2,applicationStatus,170,170,4.66,3.00,11.00,32.84,79.00,1.0000
+graphql,full,light,2,applicationStatus,168,168,4.75,4.00,9.00,11.33,12.00,1.0000
+graphql,full,light,2,citizenProfile,168,168,4.93,4.00,7.65,31.45,76.00,1.0000
+graphql,full,light,2,applicationsByCitizen,168,168,4.28,4.00,7.65,10.33,11.00,1.0000
+graphql,full,light,2,documentsByCitizen,168,168,4.77,4.00,8.00,10.33,19.00,1.0000
+graphql,partial,light,2,applicationsByCitizen,174,174,3.90,4.00,7.00,9.00,10.00,1.0000
+graphql,partial,light,2,documentsByCitizen,174,174,4.05,4.00,7.00,9.27,12.00,1.0000
+graphql,partial,light,2,applicationStatus,174,174,3.89,4.00,6.00,8.00,8.00,1.0000
+graphql,partial,light,2,citizenProfile,174,174,3.64,3.00,6.00,7.27,9.00,1.0000

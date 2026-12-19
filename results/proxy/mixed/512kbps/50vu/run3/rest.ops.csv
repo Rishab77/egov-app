@@ -1,0 +1,6 @@
+rest,standard,mixed,50,applicationsByCitizen,2950,2950,63.91,63.00,70.00,97.00,122.00,1.0000
+rest,standard,mixed,50,documentsByCitizen,2950,2950,75.08,74.00,82.00,106.00,147.00,1.0000
+rest,standard,mixed,50,applicationStatus,2950,2950,59.43,59.00,64.00,79.00,103.00,1.0000
+rest,standard,mixed,50,citizenProfile,2950,2950,64.52,59.00,65.00,342.02,353.00,1.0000
+rest,standard,mixed,50,citizenList,2950,2950,469.31,467.00,481.00,505.00,539.00,1.0000
+rest,standard,mixed,50,citizenOverview,8850,2950,196.19,195.00,208.00,225.00,265.00,1.0000
