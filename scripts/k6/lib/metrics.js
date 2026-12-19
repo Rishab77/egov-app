@@ -14,7 +14,6 @@ export const opSuccess = new Rate('op_success');
 // in milliseconds. This is the figure to compare between protocols.
 export const operationDuration = new Trend('operation_duration', true);
 
-// Records the end of one operation.
 export function recordOperation(tags, startedAt, allOk) {
   operationDuration.add(Date.now() - startedAt, tags);
   operationsTotal.add(1, tags);

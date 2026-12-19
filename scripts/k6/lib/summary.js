@@ -51,7 +51,6 @@ export function makeSummaryHandler(protocol) {
       fix(success, 4), received, sent, fix(bytesPerOperation, 0),
     ].join(',');
 
-    // Per-operation rows, built from the tagged metrics.
     const opRows = [];
     const opText = [];
     for (const key of Object.keys(data.metrics)) {

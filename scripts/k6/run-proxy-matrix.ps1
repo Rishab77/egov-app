@@ -1,6 +1,6 @@
 <#
   Runs the constrained-network benchmark matrix through Toxiproxy on Docker Desktop.
-  This replaces the Linux virtual machine / tc setup (docs/LINUX_VM_SETUP.md).
+  It is used instead of a Linux virtual machine with tc, which Docker Desktop cannot provide.
 
   For every scenario x profile x VU level x repetition it runs four targets
   (REST, gRPC, GraphQL full, GraphQL partial) through the Toxiproxy ports and

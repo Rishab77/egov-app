@@ -21,7 +21,6 @@ export const THINK_TIME_S = Number(__ENV.THINK_TIME_S || 0.1);
 // Per-request timeout. Slow network profiles need a generous value.
 export const REQUEST_TIMEOUT_MS = Number(__ENV.REQUEST_TIMEOUT_MS || 10000);
 
-// Records used by the operations.
 export const CITIZEN_ID = Number(__ENV.CITIZEN_ID || 1);
 export const APPLICATION_ID = Number(__ENV.APPLICATION_ID || 1);
 export const LIST_LIMIT = Number(__ENV.LIST_LIMIT || 20);

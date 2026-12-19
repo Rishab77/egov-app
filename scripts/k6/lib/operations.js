@@ -85,7 +85,6 @@ export const SCENARIOS = {
   ],
 };
 
-// Returns the list of operations for the selected scenario, each with its name.
 export function activeOperations() {
   const names = SCENARIOS[SCENARIO];
   if (!names) {
